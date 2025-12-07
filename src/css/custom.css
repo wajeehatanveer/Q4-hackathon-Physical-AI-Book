@@ -1,0 +1,145 @@
+/**
+ * Any CSS you add here will be applied to all pages of your Docusaurus site.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #0091ea; /* Light Blue */
+  --ifm-color-primary-dark: #007bb2;
+  --ifm-color-primary-darker: #0070a2;
+  --ifm-color-primary-darkest: #005a81;
+  --ifm-color-primary-light: #33a7eb;
+  --ifm-color-primary-lighter: #54b4ed;
+  --ifm-color-primary-lightest: #7ac1f0;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* For dark mode */
+[data-theme='dark'] {
+  --ifm-color-primary: #00e676; /* Green for dark mode */
+  --ifm-color-primary-dark: #00c25a;
+  --ifm-color-primary-darker: #00ad50;
+  --ifm-color-primary-darkest: #008f40;
+  --ifm-color-primary-light: #33f095;
+  --ifm-color-primary-lighter: #57f2a4;
+  --ifm-color-primary-lightest: #80f5b7;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Custom Navbar Styles */
+.navbar {
+  min-height: var(--ifm-navbar-height); /* Docusaurus default */
+  height: 80px; /* Slightly increased height */
+  transition: all 0.3s ease-in-out;
+  border-bottom: 1px solid transparent; /* To prevent jump on shadow */
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.navbar--fixed-top {
+  /* This class is added when the navbar is fixed/scrolled */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Small shadow on scroll */
+  background-color: var(--ifm-background-color); /* Ensure background is solid */
+}
+
+/* Smooth underline animation on hover for navbar items */
+.navbar__item.navbar__link {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 5px; /* Space for underline */
+  transition: color 0.3s ease; /* Smooth color transition */
+}
+
+.navbar__item.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -100%; /* Start off-screen to the left */
+  width: 100%;
+  height: 2px;
+  background-color: var(--ifm-color-primary); /* Use primary color for underline */
+  transition: left 0.3s ease-out; /* Smooth slide-in transition */
+}
+
+.navbar__item.navbar__link:hover::after {
+  left: 0; /* Slide in from left on hover */
+}
+
+/* Custom Footer Styles */
+.footer {
+  padding: 4rem var(--ifm-spacing-horizontal);
+  background-color: #1a1a1a; /* Dark modern footer background */
+  color: #ffffff; /* White text */
+  --ifm-footer-link-color: #ffffff; /* Ensure links are white */
+  --ifm-footer-title-color: #ffffff; /* Ensure titles are white */
+}
+
+.footer__links {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr); /* 4 columns: 1st wider, others equal */
+  gap: 3rem; /* Nice spacing between columns */
+  margin-bottom: 3rem; /* Spacing between links and copyright */
+}
+
+.footer__title {
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+.footer-description { /* Styling for the BioMech AI paragraph */
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer__item a.footer__link-item {
+  color: #ffffff;
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+  padding: 0.2rem 0;
+}
+
+.footer__item a.footer__link-item:hover {
+  color: var(--ifm-color-primary);
+  transform: translateX(5px);
+  text-decoration: none;
+}
+
+.footer__copyright {
+  margin-top: 3rem;
+  line-height: 1.6;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 996px) {
+  .footer {
+    padding: 3rem var(--ifm-spacing-horizontal);
+  }
+
+  .footer__links {
+    grid-template-columns: 1fr; /* Stack columns vertically on small screens */
+    gap: 2rem; /* Spacing between stacked columns */
+    text-align: center; /* Center text in columns */
+  }
+
+  .footer__col {
+    width: 100%;
+  }
+
+  .footer__item a.footer__link-item {
+    padding: 0.4rem 0;
+  }
+}
+
+/* Medium screens (e.g., tablets) for a 2-column layout */
+@media screen and (min-width: 768px) and (max-width: 1200px) {
+  .footer__links {
+    grid-template-columns: 1.5fr 1fr; /* Two columns, first one wider */
+    gap: 2rem;
+  }
+}

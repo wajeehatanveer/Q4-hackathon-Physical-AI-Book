@@ -1,0 +1,195 @@
+/* HomepageHero Section */
+.heroBanner {
+  position: relative;
+  overflow: hidden; /* Ensures blur circles don't spill out */
+  padding: 80px 0; /* Breathable spacing */
+  background: linear-gradient(135deg, #00e676, #00bfa5, #0091ea);
+  color: #fff; /* White text for readability */
+  text-align: center;
+  min-height: 70vh; /* Minimum height for hero section */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+}
+
+.heroBanner .container {
+  position: relative;
+  z-index: 1; /* Ensures content is above blur circles */
+}
+
+.heroTitle {
+  font-size: 3.5rem; /* Bigger title */
+  font-weight: 800; /* Bold */
+  line-height: 1.2;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.heroSubtitle {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 40px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+/* Glassmorphism CTA Button */
+.ctaButton {
+  background: rgba(255, 255, 255, 0.2); /* Semi-transparent */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px); /* Backdrop blur */
+  -webkit-backdrop-filter: blur(10px); /* For Safari */
+  border-radius: 14px; /* Rounded corners */
+  color: white;
+  font-weight: 600;
+  font-size: 1.2rem;
+  padding: 15px 35px;
+  transition: all 0.3s ease-in-out; /* Smooth transitions */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.ctaButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.2); /* Subtle glowing hover */
+  transform: scale(1.05); /* Scale animation */
+  color: white; /* Keep text color white on hover */
+}
+
+/* Floating Blur Circles */
+.blurCircle1, .blurCircle2, .blurCircle3 {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  filter: blur(50px);
+  animation: float 15s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blurCircle1 {
+  width: 200px;
+  height: 200px;
+  top: 10%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.blurCircle2 {
+  width: 300px;
+  height: 300px;
+  bottom: 5%;
+  right: 20%;
+  animation-delay: 5s;
+}
+
+.blurCircle3 {
+  width: 250px;
+  height: 250px;
+  top: 40%;
+  right: 10%;
+  animation-delay: 10s;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(-30px) translateX(20px); }
+  100% { transform: translateY(0px) translateX(0px); }
+}
+
+/* HomepageModulesOverview Section */
+.modules {
+  padding: 80px 0; /* Vertical spacing between sections */
+  background-color: #f7f7f7; /* Light background for contrast */
+}
+
+.sectionHeading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 60px; /* Increased spacing */
+  color: #333;
+}
+
+.moduleItem {
+  margin-bottom: 40px; /* Spacing between cards */
+  display: flex;
+  justify-content: center; /* Center cards horizontally */
+}
+
+.moduleCard {
+  display: block; /* Make the whole card clickable */
+  background-color: #1e1e1e; /* Dark modern background */
+  color: #f0f0f0; /* Light text for dark background */
+  border-radius: 22px; /* Rounded corners */
+  padding: 30px;
+  height: 100%; /* Ensure cards are same height */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Soft shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions */
+  text-decoration: none; /* Remove underline from link */
+  text-align: center; /* Center content within card */
+  max-width: 350px; /* Limit card width */
+}
+
+.moduleCard:hover {
+  transform: translateY(-10px); /* Hover lift effect */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+  color: #f0f0f0; /* Maintain text color on hover */
+}
+
+.moduleIcon {
+  font-size: 3rem; /* Bigger icons */
+  margin-bottom: 20px;
+  display: block; /* Ensure margin applies */
+}
+
+.moduleTitle {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #00e676; /* Accent color for titles */
+}
+
+.moduleDescription {
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+/* General Layout & Typography */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif; /* Example clean font, assuming it's loaded or a system font */
+  line-height: 1.6;
+  color: #333;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif; /* Example clean font */
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media screen and (max-width: 996px) {
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+  .heroSubtitle {
+    font-size: 1.2rem;
+  }
+  .ctaButton {
+    font-size: 1rem;
+    padding: 12px 25px;
+  }
+  .sectionHeading {
+    font-size: 2rem;
+  }
+  .moduleCard {
+    padding: 25px;
+  }
+  .moduleTitle {
+    font-size: 1.4rem;
+  }
+}
